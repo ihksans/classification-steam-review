@@ -31,10 +31,10 @@ jobs:
 
       - name: Run Auto Preprocessing Script
         run: |
-          python Eksperimen_SML_ikhsan_setiawan/preprocessing/automate_ikhsan_setiawan.py
+          python preprocessing/automate_ikhsan_setiawan.py
 
       - name: Upload Cleaned Dataset Artifact
         uses: actions/upload-artifact@v4
         with:
           name: preprocessed-steam-reviews
-          path: Eksperimen_SML_ikhsan_setiawan/preprocessing/namadataset_preprocessing/steam_reviews_clean.csv
+          path: preprocessing/namadataset_preprocessing/steam_reviews_clean.csv
