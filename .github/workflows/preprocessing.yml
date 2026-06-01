@@ -1,0 +1,41 @@
+name: Steam Reviews Preprocessing Automation
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  preprocess:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas nltk
+
+      - name: Run Auto Preprocessing Script
+        run: |
+          python Eksperimen_SML_ikhsan_setiawan/preprocessing/automate_ikhsan_setiawan.py
+
+      - name: Upload Cleaned Dataset Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: preprocessed-steam-reviews
+          path: Eksperimen_SML_ikhsan_setiawan/preprocessing/namadataset_preprocessing/steam_reviews_clean.csv
